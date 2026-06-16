@@ -14,9 +14,22 @@ const href = `/blog/${post.slug}/`;
       <span>{data.category}</span>
       <span>{data.primaryKeyword}</span>
     </div>
-    <h3><a href={withBase(href)}>{data.title}</a></h3>
+    <h3>
+      <a
+        href={withBase(href)}
+        data-analytics-event="blog_card_click"
+        data-analytics-label={data.title}
+      >
+        {data.title}
+      </a>
+    </h3>
     <p>{data.excerpt}</p>
-    <a class="text-link" href={withBase(href)}>
+    <a
+      class="text-link"
+      href={withBase(href)}
+      data-analytics-event="blog_card_click"
+      data-analytics-label={`Read guide - ${data.title}`}
+    >
       Read guide
       <ArrowRight size={17} aria-hidden="true" />
     </a>

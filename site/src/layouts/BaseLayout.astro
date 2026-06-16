@@ -1,6 +1,9 @@
 ---
 import { app, nav } from "@data/app";
+import { analytics } from "@data/analytics";
 import { absoluteUrl, defaultImage, pageTitle, withBase, withoutBase } from "@data/seo";
+import Analytics from "@components/Analytics.astro";
+import ConsentBanner from "@components/ConsentBanner.astro";
 import SiteFooter from "@components/SiteFooter.astro";
 import SiteHeader from "@components/SiteHeader.astro";
 import "@styles/global.css";
@@ -70,6 +73,8 @@ const allJsonLd: Record<string, unknown>[] = [
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle(title)}</title>
     <meta name="description" content={description} />
+    {analytics.googleSiteVerification && <meta name="google-site-verification" content={analytics.googleSiteVerification} />}
+    {analytics.bingSiteVerification && <meta name="msvalidate.01" content={analytics.bingSiteVerification} />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={withBase("/assets/logos/northstar-app-icon.webp")} />
     <link rel="apple-touch-icon" href={withBase("/assets/logos/northstar-app-icon.webp")} />
@@ -90,6 +95,7 @@ const allJsonLd: Record<string, unknown>[] = [
         <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
       ))
     }
+    <Analytics />
   </head>
   <body>
     <div class="site-shell">
@@ -99,5 +105,6 @@ const allJsonLd: Record<string, unknown>[] = [
       </main>
       <SiteFooter />
     </div>
+    <ConsentBanner />
   </body>
 </html>

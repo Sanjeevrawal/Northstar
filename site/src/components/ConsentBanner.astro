@@ -1,0 +1,97 @@
+---
+import { analytics } from "@data/analytics";
+
+const consentKey = `northstar_analytics_consent_${analytics.consentVersion}`;
+---
+
+{
+  analytics.enabled && (
+    <div class="consent-banner" data-consent-banner hidden>
+      <div class="consent-copy">
+        <strong>Help improve NorthStar</strong>
+        <p>
+          Optional website analytics help us understand pages, clicks, and scroll depth.
+          No personal habit data is collected from the Android app here.
+        </p>
+      </div>
+      <div class="consent-actions">
+        <button class="button secondary dark" type="button" data-consent-reject>
+          Reject
+        </button>
+        <button class="button" type="button" data-consent-accept>
+          Accept analytics
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script is:inline define:vars={{ consentKey }}>
+  (function () {
+    var banner = document.querySelector("[data-consent-banner]");
+    if (!banner) return;
+
+    function readConsent() {
+      try {
+        return window.localStorage.getItem(consentKey);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function showBanner() {
+      banner.hidden = false;
+      banner.setAttribute("data-visible", "true");
+    }
+
+    function hideBanner() {
+      banner.hidden = true;
+      banner.removeAttribute("data-visible");
+    }
+
+    function setConsent(value) {
+      if (window.NorthStarAnalytics) {
+        window.NorthStarAnalytics.setConsent(value);
+      } else {
+        try {
+          window.localStorage.setItem(consentKey, value);
+        } catch (error) {
+          return;
+        }
+      }
+      hideBanner();
+    }
+
+    banner.querySelector("[data-consent-accept]")?.addEventListener("click", function () {
+      setConsent("accepted");
+    });
+
+    banner.querySelector("[data-consent-reject]")?.addEventListener("click", function () {
+      setConsent("rejected");
+    });
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      var reset = target.closest("[data-consent-reset]");
+      if (!reset) return;
+      event.preventDefault();
+      if (window.NorthStarAnalytics) {
+        window.NorthStarAnalytics.resetConsent();
+      } else {
+        try {
+          window.localStorage.removeItem(consentKey);
+        } catch (error) {
+          return;
+        }
+      }
+      showBanner();
+    });
+
+    window.addEventListener("northstar:analytics-reset", showBanner);
+
+    if (!readConsent()) {
+      window.setTimeout(showBanner, 400);
+    }
+  })();
+</script>

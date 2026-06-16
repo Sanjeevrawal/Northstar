@@ -60,11 +60,22 @@ const homepageFaqJsonLd = {
           {app.description}
         </p>
         <div class="button-row hero-actions">
-          <a class="button" href={app.playUrl} rel="noopener">
+          <a
+            class="button"
+            href={app.playUrl}
+            rel="noopener"
+            data-analytics-event="play_store_click"
+            data-analytics-label="Hero Google Play CTA"
+          >
             <Download size={18} aria-hidden="true" />
             Get NorthStar on Android
           </a>
-          <a class="button secondary" href={withBase("/features/")}>
+          <a
+            class="button secondary"
+            href={withBase("/features/")}
+            data-analytics-event="primary_cta_click"
+            data-analytics-label="Hero see how it works"
+          >
             See how it works
             <ArrowRight size={18} aria-hidden="true" />
           </a>
@@ -154,8 +165,22 @@ const homepageFaqJsonLd = {
         </p>
       </div>
       <div class="button-row">
-        <a class="button secondary dark" href={withBase("/privacy-first-habit-tracker/")}>Read privacy approach</a>
-        <a class="button secondary dark" href={withBase("/press/")}>Open press kit</a>
+        <a
+          class="button secondary dark"
+          href={withBase("/privacy-first-habit-tracker/")}
+          data-analytics-event="primary_cta_click"
+          data-analytics-label="Homepage privacy approach"
+        >
+          Read privacy approach
+        </a>
+        <a
+          class="button secondary dark"
+          href={withBase("/press/")}
+          data-analytics-event="primary_cta_click"
+          data-analytics-label="Homepage press kit"
+        >
+          Open press kit
+        </a>
       </div>
     </div>
   </section>
@@ -194,7 +219,12 @@ const homepageFaqJsonLd = {
         {posts.map((post) => <ArticleCard post={post} />)}
       </div>
       <div class="button-row" style="margin-top: 26px;">
-        <a class="button secondary dark" href={withBase("/blog/")}>
+        <a
+          class="button secondary dark"
+          href={withBase("/blog/")}
+          data-analytics-event="primary_cta_click"
+          data-analytics-label="Homepage visit blog"
+        >
           Visit the blog
           <ArrowRight size={18} aria-hidden="true" />
         </a>

@@ -19,7 +19,13 @@ const {
       <h2>{title}</h2>
       <p class:list={["lead", dark ? "" : "dark"]}>{body}</p>
       <div class="button-row" style="justify-content: center; margin-top: 28px;">
-        <a class="button" href={app.playUrl} rel="noopener">
+        <a
+          class="button"
+          href={app.playUrl}
+          rel="noopener"
+          data-analytics-event="play_store_click"
+          data-analytics-label="CTA band download"
+        >
           <Download size={18} aria-hidden="true" />
           Download NorthStar
         </a>

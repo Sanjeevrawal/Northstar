@@ -14,20 +14,37 @@ function isActive(href: string) {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={withBase("/")} aria-label="NorthStar home">
+    <a
+      class="brand"
+      href={withBase("/")}
+      aria-label="NorthStar home"
+      data-analytics-event="nav_click"
+      data-analytics-label="Header brand"
+    >
       <img src={withBase("/assets/logos/northstar-app-icon.webp")} alt="" width="48" height="48" />
       <span>NorthStar</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       {
         nav.map((item) => (
-          <a href={withBase(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
+          <a
+            href={withBase(item.href)}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            data-analytics-event="nav_click"
+            data-analytics-label={`Header nav - ${item.label}`}
+          >
             {item.label}
           </a>
         ))
       }
     </nav>
-    <a class="button" href={app.playUrl} rel="noopener">
+    <a
+      class="button"
+      href={app.playUrl}
+      rel="noopener"
+      data-analytics-event="play_store_click"
+      data-analytics-label="Header download"
+    >
       <Download size={18} aria-hidden="true" />
       Download
     </a>

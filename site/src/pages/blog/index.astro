@@ -25,7 +25,14 @@ const categories = [...new Set(posts.map((post) => post.data.category))].sort();
     <div class="container">
       <div class="pill-row" style="margin-bottom: 28px;">
         {categories.map((category) => (
-          <a class="pill dark" href={withBase(`/blog/category/${category.toLowerCase().replaceAll(" ", "-")}/`)}>{category}</a>
+          <a
+            class="pill dark"
+            href={withBase(`/blog/category/${category.toLowerCase().replaceAll(" ", "-")}/`)}
+            data-analytics-event="category_filter_click"
+            data-analytics-label={`Blog category - ${category}`}
+          >
+            {category}
+          </a>
         ))}
       </div>
       <div class="blog-grid">

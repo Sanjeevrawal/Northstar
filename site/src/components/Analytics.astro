@@ -1,0 +1,239 @@
+---
+import { analytics } from "@data/analytics";
+
+const analyticsConfig = {
+  enabled: analytics.enabled,
+  consentKey: `northstar_analytics_consent_${analytics.consentVersion}`,
+  gaMeasurementId: analytics.gaMeasurementId,
+  clarityProjectId: analytics.clarityProjectId
+};
+
+const configJson = JSON.stringify(analyticsConfig).replace(/</g, "\\u003c");
+---
+
+<script is:inline set:html={`window.__NORTHSTAR_ANALYTICS_CONFIG__ = ${configJson};`} />
+<script is:inline>
+  (function () {
+    var cfg = window.__NORTHSTAR_ANALYTICS_CONFIG__ || {};
+    var loaded = { ga: false, clarity: false };
+    var scrollMarks = {};
+    var scrollThresholds = [25, 50, 75, 90];
+    var scrollTimer = 0;
+
+    function getConsent() {
+      try {
+        return window.localStorage.getItem(cfg.consentKey);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function setConsent(value) {
+      try {
+        window.localStorage.setItem(cfg.consentKey, value);
+      } catch (error) {
+        return;
+      }
+    }
+
+    function removeConsent() {
+      try {
+        window.localStorage.removeItem(cfg.consentKey);
+      } catch (error) {
+        return;
+      }
+    }
+
+    function hasConsent() {
+      return cfg.enabled && getConsent() === "accepted";
+    }
+
+    function loadGa() {
+      if (!cfg.gaMeasurementId || loaded.ga) return;
+      loaded.ga = true;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", cfg.gaMeasurementId, {
+        anonymize_ip: true,
+        send_page_view: true
+      });
+
+      var script = document.createElement("script");
+      script.async = true;
+      script.src =
+        "https://www.googletagmanager.com/gtag/js?id=" +
+        encodeURIComponent(cfg.gaMeasurementId);
+      document.head.appendChild(script);
+    }
+
+    function loadClarity() {
+      if (!cfg.clarityProjectId || loaded.clarity) return;
+      loaded.clarity = true;
+
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+
+      var script = document.createElement("script");
+      script.async = true;
+      script.src =
+        "https://www.clarity.ms/tag/" + encodeURIComponent(cfg.clarityProjectId);
+      document.head.appendChild(script);
+    }
+
+    function loadTrackers() {
+      if (!hasConsent()) return;
+      loadGa();
+      loadClarity();
+    }
+
+    function cleanLabel(label) {
+      return (label || "").replace(/\s+/g, " ").trim().slice(0, 120);
+    }
+
+    function getLinkUrl(link) {
+      if (!link) return "";
+      return link.href || link.getAttribute("href") || "";
+    }
+
+    function isExternalUrl(url) {
+      if (!url || url.charAt(0) === "#") return false;
+      try {
+        return new URL(url, window.location.href).origin !== window.location.origin;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function inferEvent(url) {
+      if (!url) return "";
+      if (url.indexOf("play.google.com/store/apps") !== -1) return "play_store_click";
+      if (isExternalUrl(url)) return "external_link_click";
+      return "internal_link_click";
+    }
+
+    function track(eventName, params) {
+      if (!eventName || !hasConsent()) return;
+      loadTrackers();
+
+      var eventParams = Object.assign(
+        {
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+          page_title: document.title
+        },
+        params || {}
+      );
+
+      if (typeof window.gtag === "function" && cfg.gaMeasurementId) {
+        window.gtag("event", eventName, eventParams);
+      }
+
+      if (typeof window.clarity === "function" && cfg.clarityProjectId) {
+        window.clarity("event", eventName);
+        if (eventParams.event_label) {
+          window.clarity("set", "last_event_label", eventParams.event_label);
+        }
+      }
+    }
+
+    function setupClickTracking() {
+      document.addEventListener(
+        "click",
+        function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+
+          var element = target.closest("a, button");
+          if (!element) return;
+
+          var url = getLinkUrl(element);
+          var eventName =
+            element.getAttribute("data-analytics-event") || inferEvent(url);
+          if (!eventName) return;
+
+          var label =
+            element.getAttribute("data-analytics-label") ||
+            element.getAttribute("aria-label") ||
+            cleanLabel(element.textContent) ||
+            url;
+          var targetUrl = element.getAttribute("data-analytics-target") || url;
+
+          track(eventName, {
+            event_category: element.getAttribute("data-analytics-category") || "engagement",
+            event_label: cleanLabel(label),
+            link_url: targetUrl
+          });
+        },
+        true
+      );
+    }
+
+    function setupScrollTracking() {
+      function checkScroll() {
+        var doc = document.documentElement;
+        var scrollable = doc.scrollHeight - window.innerHeight;
+        var percent = scrollable <= 0 ? 100 : Math.round((window.scrollY / scrollable) * 100);
+
+        scrollThresholds.forEach(function (mark) {
+          if (percent >= mark && !scrollMarks[mark]) {
+            scrollMarks[mark] = true;
+            track("scroll_depth_" + mark, {
+              event_category: "engagement",
+              event_label: String(mark),
+              scroll_depth: mark
+            });
+          }
+        });
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (scrollTimer) window.clearTimeout(scrollTimer);
+          scrollTimer = window.setTimeout(checkScroll, 160);
+        },
+        { passive: true }
+      );
+      checkScroll();
+    }
+
+    window.NorthStarAnalytics = {
+      getConsent: getConsent,
+      setConsent: function (value) {
+        setConsent(value);
+        if (value === "accepted") loadTrackers();
+        window.dispatchEvent(
+          new CustomEvent("northstar:analytics-consent", { detail: { value: value } })
+        );
+      },
+      resetConsent: function () {
+        removeConsent();
+        window.dispatchEvent(new CustomEvent("northstar:analytics-reset"));
+      },
+      track: track
+    };
+
+    window.addEventListener("northstar:analytics-consent", function (event) {
+      if (event.detail && event.detail.value === "accepted") loadTrackers();
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        loadTrackers();
+        setupClickTracking();
+        setupScrollTracking();
+      });
+    } else {
+      loadTrackers();
+      setupClickTracking();
+      setupScrollTracking();
+    }
+  })();
+</script>

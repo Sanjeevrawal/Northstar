@@ -23,7 +23,12 @@ const { features = featureGroups } = Astro.props as { features?: readonly Featur
             </span>
           ))}
         </div>
-        <a class="button secondary dark" href={withBase(feature.href)}>
+        <a
+          class="button secondary dark"
+          href={withBase(feature.href)}
+          data-analytics-event="primary_cta_click"
+          data-analytics-label={`Feature grid - ${feature.title}`}
+        >
           Learn more
           <ArrowRight size={18} aria-hidden="true" />
         </a>

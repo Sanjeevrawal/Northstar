@@ -6,7 +6,12 @@ import { withBase } from "@data/seo";
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <a class="brand" href={withBase("/")}>
+      <a
+        class="brand"
+        href={withBase("/")}
+        data-analytics-event="nav_click"
+        data-analytics-label="Footer brand"
+      >
         <img src={withBase("/assets/logos/northstar-app-icon.webp")} alt="" width="48" height="48" />
         <span>NorthStar</span>
       </a>
@@ -17,16 +22,48 @@ import { withBase } from "@data/seo";
     <div>
       <h3 style="margin-bottom: 14px;">Explore</h3>
       <div class="footer-links">
-        {nav.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
-        <a href={withBase("/rss.xml")}>RSS</a>
-        <a href={withBase("/llms.txt")}>LLMs.txt</a>
+        {
+          nav.map((item) => (
+            <a
+              href={withBase(item.href)}
+              data-analytics-event="nav_click"
+              data-analytics-label={`Footer nav - ${item.label}`}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href={withBase("/rss.xml")}
+          data-analytics-event="rss_click"
+          data-analytics-label="Footer RSS"
+        >
+          RSS
+        </a>
+        <a
+          href={withBase("/llms.txt")}
+          data-analytics-event="llms_click"
+          data-analytics-label="Footer LLMs.txt"
+        >
+          LLMs.txt
+        </a>
+        <button type="button" class="footer-link-button" data-consent-reset>
+          Privacy Choices
+        </button>
       </div>
     </div>
     <div>
       <h3 style="margin-bottom: 14px;">Trust Notes</h3>
       <div class="footer-links">
         {safeClaims.slice(0, 3).map((claim) => <span>{claim}</span>)}
-        <a href={app.playUrl} rel="noopener">Google Play listing</a>
+        <a
+          href={app.playUrl}
+          rel="noopener"
+          data-analytics-event="play_store_click"
+          data-analytics-label="Footer Google Play listing"
+        >
+          Google Play listing
+        </a>
       </div>
     </div>
   </div>
