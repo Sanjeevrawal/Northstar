@@ -1,0 +1,24 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Morning Routine Tracker"
+  description="Build a practical morning routine with NorthStar: water, stretch, light, priorities, movement, reminders, templates, and a 7-day Morning Kickstart journey."
+>
+  <PageHero
+    eyebrow="Morning Routine"
+    title="Build a morning routine without the 5 AM pressure."
+    description="A good morning routine should be small enough to repeat on normal days, low-energy days, and busy days. NorthStar helps you start with simple anchors."
+  />
+  <section class="section light">
+    <div class="container grid three">
+      {["Drink water", "Stretch", "Set priorities", "Morning sunlight", "Walk before screens", "Reflect"].map((item) => (
+        <article class="panel"><h3>{item}</h3><p>Track one calm anchor instead of copying an extreme routine.</p></article>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Start Morning Kickstart in NorthStar." body="Use a guided 7-day journey or create your own simple routine." />
+</BaseLayout>

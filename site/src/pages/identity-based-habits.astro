@@ -1,0 +1,29 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const identities = ["Healthier", "Calmer", "Focused", "Creative", "Organized", "Stronger"];
+---
+
+<BaseLayout
+  title="Identity-Based Habits"
+  description="NorthStar helps users connect daily habits to identity-based growth with archetypes like Healthier, Calmer, Focused, Creative, Organized, and Stronger."
+>
+  <PageHero
+    eyebrow="Growth"
+    title="Do not just check boxes. Build evidence."
+    description="NorthStar frames habits as small daily votes for who the user is becoming, with identity archetypes, XP, badges, journeys, and growth feedback."
+  />
+  <section class="section light">
+    <div class="container grid three">
+      {identities.map((identity) => (
+        <article class="panel">
+          <h3>{identity}</h3>
+          <p>Choose a direction and let daily actions become visible evidence.</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

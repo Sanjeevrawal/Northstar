@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "@components/ArticleCard.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { withBase } from "@data/seo";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const categories = [...new Set(posts.map((post) => post.data.category))].sort();
+---
+
+<BaseLayout
+  title="Blog"
+  description="NorthStar blog with practical guides about habit tracking, private Android apps, mood and habits, morning routines, digital detox, study habits, fitness consistency, and identity-based growth."
+>
+  <PageHero
+    eyebrow="NorthStar Blog"
+    title="Daily habit guides for real-life consistency."
+    description="Useful, SEO-friendly articles about routines, mood, privacy, Android workflows, streaks, analytics, and personal growth."
+  />
+  <section class="section light">
+    <div class="container">
+      <div class="pill-row" style="margin-bottom: 28px;">
+        {categories.map((category) => (
+          <a class="pill dark" href={withBase(`/blog/category/${category.toLowerCase().replaceAll(" ", "-")}/`)}>{category}</a>
+        ))}
+      </div>
+      <div class="blog-grid">
+        {posts.map((post) => <ArticleCard post={post} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

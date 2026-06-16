@@ -1,0 +1,207 @@
+---
+import { ArrowRight, Bell, ChartColumn, CircleCheck, Download, Lock, Smartphone, Sparkles } from "@lucide/astro";
+import { getCollection } from "astro:content";
+import ArticleCard from "@components/ArticleCard.astro";
+import CtaBand from "@components/CtaBand.astro";
+import FaqSection from "@components/FaqSection.astro";
+import FeatureGrid from "@components/FeatureGrid.astro";
+import ScreenshotGallery from "@components/ScreenshotGallery.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { app, safeClaims } from "@data/app";
+import { withBase } from "@data/seo";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const homepageFaqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is NorthStar free?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "NorthStar has a free tier for core habit tracking and optional Premium for deeper features."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Does NorthStar have ads?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. NorthStar is designed without ads."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Do I need an account?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No account is required for core habit tracking."
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout jsonLd={homepageFaqJsonLd}>
+  <section class="hero" style={`--hero-bg: url("${withBase("/assets/screenshots/5.webp")}")`}>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <Sparkles size={16} aria-hidden="true" />
+          Private Android habit tracker
+        </p>
+        <h1>{app.headline}</h1>
+        <p class="lead">
+          {app.description}
+        </p>
+        <div class="button-row hero-actions">
+          <a class="button" href={app.playUrl} rel="noopener">
+            <Download size={18} aria-hidden="true" />
+            Get NorthStar on Android
+          </a>
+          <a class="button secondary" href={withBase("/features/")}>
+            See how it works
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+        <div class="trust-line">
+          {safeClaims.slice(0, 3).map((claim) => <span>{claim}</span>)}
+        </div>
+      </div>
+      <div class="hero-phone" aria-hidden="true">
+        <img src={withBase("/assets/screenshots/1.webp")} alt="" width="941" height="1672" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <p class="eyebrow dark">Why NorthStar</p>
+        <h2>Most habit trackers are built for perfect days.</h2>
+        <p class="lead dark">
+          Real life has travel days, sick days, rest days, low-energy days, and days where you simply forget. NorthStar helps you return without turning one missed day into a reason to quit.
+        </p>
+      </div>
+      <div class="grid three">
+        <article class="panel">
+          <CircleCheck color="#65c38b" aria-hidden="true" />
+          <h3>Track Honestly</h3>
+          <p>Mark habits as completed, skipped, or failed. Add notes and skip reasons when context matters.</p>
+        </article>
+        <article class="panel">
+          <Bell color="#f6b544" aria-hidden="true" />
+          <h3>Stay Visible</h3>
+          <p>Use reminders, widgets, notifications, and Today progress so the routine stays close at hand.</p>
+        </article>
+        <article class="panel">
+          <ChartColumn color="#77b7ff" aria-hidden="true" />
+          <h3>See Patterns</h3>
+          <p>Review mood, heatmaps, streaks, momentum, weekly reports, and analytics without pressure.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div class="container">
+      <blockquote>
+        "You do not need a perfect streak. You need a habit system that helps you return."
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">Product Proof</p>
+        <h2>A calmer daily system for habits, mood, and progress.</h2>
+        <p class="lead dark">NorthStar brings the daily loop into one Android app: act, check in, notice patterns, and keep becoming.</p>
+      </div>
+      <FeatureGrid />
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="section-header center">
+        <p class="eyebrow">
+          <Smartphone size={16} aria-hidden="true" />
+          Real Screens
+        </p>
+        <h2>Built to feel premium, private, and Android-native.</h2>
+        <p class="lead">Use the Today screen, mood insights, growth views, analytics, and Android workflows that make habit tracking fast.</p>
+      </div>
+      <ScreenshotGallery limit={4} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">
+          <Lock size={16} aria-hidden="true" />
+          Trust
+        </p>
+        <h2>Your habits are personal.</h2>
+        <p class="lead dark">
+          NorthStar is designed around no ads, no required account for core tracking, and local-first habit data. Anonymous crash or diagnostics tools may be used to improve quality, and Google Play handles purchases.
+        </p>
+      </div>
+      <div class="button-row">
+        <a class="button secondary dark" href={withBase("/privacy-first-habit-tracker/")}>Read privacy approach</a>
+        <a class="button secondary dark" href={withBase("/press/")}>Open press kit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">Use Cases</p>
+        <h2>Use NorthStar for any routine you want to repeat.</h2>
+      </div>
+      <div class="grid three">
+        {[
+          "Morning routine",
+          "Study and deep work",
+          "Fitness consistency",
+          "Mindfulness",
+          "Digital detox",
+          "Self-care"
+        ].map((item) => (
+          <article class="panel">
+            <h3>{item}</h3>
+            <p>Start small, track honestly, and use the app as a calm feedback loop.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">Fresh Guides</p>
+        <h2>Learn habit systems that survive normal life.</h2>
+      </div>
+      <div class="blog-grid">
+        {posts.map((post) => <ArticleCard post={post} />)}
+      </div>
+      <div class="button-row" style="margin-top: 26px;">
+        <a class="button secondary dark" href={withBase("/blog/")}>
+          Visit the blog
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection />
+  <CtaBand />
+</BaseLayout>

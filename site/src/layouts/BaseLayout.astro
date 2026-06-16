@@ -1,0 +1,103 @@
+---
+import { app, nav } from "@data/app";
+import { absoluteUrl, defaultImage, pageTitle, withBase, withoutBase } from "@data/seo";
+import SiteFooter from "@components/SiteFooter.astro";
+import SiteHeader from "@components/SiteHeader.astro";
+import "@styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+};
+
+const {
+  title,
+  description = app.description,
+  image = defaultImage,
+  type = "website",
+  canonical,
+  jsonLd
+} = Astro.props;
+
+const path = withoutBase(Astro.url.pathname);
+const canonicalUrl = canonical ?? absoluteUrl(path);
+const imageUrl = image.startsWith("http") ? image : absoluteUrl(image);
+const activePath = path;
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: app.name,
+  url: app.siteUrl,
+  logo: absoluteUrl("/assets/logos/northstar-app-icon.webp"),
+  sameAs: [app.repoUrl, app.playUrl]
+};
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: app.publicTitle,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Android",
+  description: app.description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    category: "Free with optional in-app purchases"
+  },
+  url: app.siteUrl,
+  downloadUrl: app.playUrl
+};
+
+const extraJsonLd = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allJsonLd: Record<string, unknown>[] = [
+  organizationJsonLd,
+  softwareJsonLd,
+  ...extraJsonLd
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle(title)}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href={withBase("/assets/logos/northstar-app-icon.webp")} />
+    <link rel="apple-touch-icon" href={withBase("/assets/logos/northstar-app-icon.webp")} />
+    <meta name="theme-color" content="#061120" />
+    <meta property="og:title" content={pageTitle(title)} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:site_name" content={app.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle(title)} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="alternate" type="application/rss+xml" title="NorthStar Blog" href={absoluteUrl("/rss.xml")} />
+    {
+      allJsonLd.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <div class="site-shell">
+      <SiteHeader nav={nav} activePath={activePath} />
+      <main>
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import FeatureGrid from "@components/FeatureGrid.astro";
+import PageHero from "@components/PageHero.astro";
+import ScreenshotGallery from "@components/ScreenshotGallery.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Features"
+  description="Explore NorthStar features for habits, mood, streaks, reminders, widgets, templates, journeys, analytics, privacy, and Android-native workflows."
+>
+  <PageHero
+    eyebrow="NorthStar Features"
+    title="Habits, mood, streaks, widgets, and growth in one Android app."
+    description="NorthStar is built for daily routines that need speed, privacy, real-life flexibility, and useful progress feedback."
+  />
+  <section class="section light">
+    <div class="container">
+      <FeatureGrid />
+    </div>
+  </section>
+  <section id="real-life" class="section">
+    <div class="container grid two">
+      <div>
+        <p class="eyebrow dark">Real-Life Consistency</p>
+        <h2>Skipped days should not feel like quitting.</h2>
+        <p class="lead dark">NorthStar supports completed, skipped, and failed states so users can distinguish rest, travel, sickness, low energy, and genuine misses.</p>
+      </div>
+      <div class="grid">
+        {["Skip reasons", "Vacation mode", "Notes", "Streak-at-risk reminders", "Recovery language", "Weekly review"].map((item) => (
+          <article class="panel"><h3>{item}</h3><p>Use context to keep the relationship with the habit alive.</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="container">
+      <div class="section-header center">
+        <p class="eyebrow">Product Screens</p>
+        <h2>Every feature should earn its place in the daily loop.</h2>
+      </div>
+      <ScreenshotGallery limit={8} />
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import ScreenshotGallery from "@components/ScreenshotGallery.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Habit Analytics"
+  description="NorthStar habit analytics include heatmaps, weekly reports, momentum, personal records, habit breakdowns, Year in Pixels, mood trends, and progress views."
+>
+  <PageHero
+    eyebrow="Analytics"
+    title="Make consistency visible."
+    description="Small habits work slowly. NorthStar turns check-ins into visual progress with heatmaps, weekly reports, Year in Pixels, momentum, habit breakdowns, and mood insights."
+  />
+  <section class="section dark">
+    <div class="container">
+      <ScreenshotGallery limit={4} />
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

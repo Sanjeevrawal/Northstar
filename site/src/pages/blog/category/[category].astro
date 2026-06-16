@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "@components/ArticleCard.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const allPosts = (await getCollection("blog")).filter((post) => !post.data.draft);
+  const categories = [...new Set(allPosts.map((post) => post.data.category))];
+  return categories.map((category) => ({
+    params: { category: category.toLowerCase().replaceAll(" ", "-") },
+    props: {
+      category,
+      posts: allPosts
+        .filter((post) => post.data.category === category)
+        .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    }
+  }));
+}
+
+const { category, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`${category} Articles`}
+  description={`NorthStar articles in the ${category} category.`}
+>
+  <PageHero
+    eyebrow="Blog Category"
+    title={`${category} articles`}
+    description="Guides for building habits that fit real life, with practical frameworks and careful NorthStar examples."
+  />
+  <section class="section light">
+    <div class="container blog-grid">
+      {posts.map((post) => <ArticleCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

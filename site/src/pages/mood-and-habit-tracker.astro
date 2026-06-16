@@ -1,0 +1,27 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Mood and Habit Tracker"
+  description="Track mood and habits together in NorthStar to add emotional and energy context to routines, streaks, analytics, and daily progress."
+>
+  <PageHero
+    eyebrow="Mood + Habits"
+    title="Your mood may be part of your habit system."
+    description="Habits do not happen in a vacuum. NorthStar adds mood check-ins and analytics so users can notice what routines appear alongside better days."
+  />
+  <section class="section light">
+    <div class="container grid two">
+      <img src="/Northstar/assets/screenshots/2.webp" alt="NorthStar mood and habit insights screen" style="border-radius: 28px; max-height: 760px; object-fit: cover; box-shadow: var(--shadow);" />
+      <div>
+        <p class="eyebrow dark">Pattern Awareness</p>
+        <h2>Context turns checklists into learning.</h2>
+        <p class="lead dark">Mood check-ins, energy context, habit analytics, and reflection can help users plan smaller actions for low-energy days and notice what supports better ones.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

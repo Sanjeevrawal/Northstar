@@ -1,0 +1,22 @@
+{
+  "name": "northstar-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-astro.mjs dev",
+    "build": "node scripts/run-astro.mjs build",
+    "preview": "node scripts/run-astro.mjs preview",
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "check": "node scripts/run-astro.mjs check",
+    "seed:blog": "node scripts/seed-blog.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/sitemap": "^3.5.1",
+    "@lucide/astro": "^1.18.0",
+    "astro": "^5.13.5",
+    "typescript": "^5.6.3"
+  }
+}

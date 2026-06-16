@@ -1,0 +1,24 @@
+---
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { app } from "@data/app";
+---
+
+<BaseLayout
+  title="Changelog"
+  description="NorthStar website changelog and public product notes."
+>
+  <PageHero
+    eyebrow="Changelog"
+    title="NorthStar public notes."
+    description="A simple place to keep product, website, and marketing updates discoverable for users, journalists, and AI search systems."
+  />
+  <section class="section">
+    <div class="container">
+      <article class="panel">
+        <h3>Version referenced in marketing pack: {app.version}</h3>
+        <p>Current public website launch includes homepage, feature pages, privacy page, press kit, SEO guides, blog system, RSS, sitemap, robots.txt, and llms.txt.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

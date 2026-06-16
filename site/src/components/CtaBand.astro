@@ -1,0 +1,29 @@
+---
+import { Download, Sparkles } from "@lucide/astro";
+import { app } from "@data/app";
+
+const {
+  title = "Start small. Track honestly. Keep becoming.",
+  body = "Your next routine does not need to be perfect. It needs a place to begin.",
+  dark = true
+} = Astro.props;
+---
+
+<section class:list={["section", dark ? "dark" : "light", "compact"]}>
+  <div class="container">
+    <div class="section-header center">
+      <p class:list={["eyebrow", dark ? "" : "dark"]}>
+        <Sparkles size={16} aria-hidden="true" />
+        NorthStar for Android
+      </p>
+      <h2>{title}</h2>
+      <p class:list={["lead", dark ? "" : "dark"]}>{body}</p>
+      <div class="button-row" style="justify-content: center; margin-top: 28px;">
+        <a class="button" href={app.playUrl} rel="noopener">
+          <Download size={18} aria-hidden="true" />
+          Download NorthStar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { screenshots } from "@data/app";
+import { withBase } from "@data/seo";
+
+const { limit = screenshots.length } = Astro.props;
+---
+
+<div class="screenshot-strip">
+  {
+    screenshots.slice(0, limit).map((shot) => (
+      <article class="screenshot-card">
+        <img src={withBase(shot.src)} alt={shot.alt} loading="lazy" />
+        <div>
+          <h3>{shot.title}</h3>
+          <p>{shot.caption}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>

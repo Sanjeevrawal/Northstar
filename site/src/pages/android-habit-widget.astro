@@ -1,0 +1,27 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Android Habit Widget"
+  description="NorthStar includes an Android home screen habit widget, reminders, notification actions, shortcuts, Material You, and dark mode."
+>
+  <PageHero
+    eyebrow="Android Widget"
+    title="Make your routine visible from the home screen."
+    description="The easiest habit to track is the one you can see. NorthStar brings today's habits closer with Android widgets, reminders, notification actions, and app shortcuts."
+  />
+  <section class="section light">
+    <div class="container grid two">
+      <img src="/Northstar/assets/screenshots/1.webp" alt="NorthStar Android Today screen showing habit cards and mood check-in" style="border-radius: 28px; max-height: 760px; object-fit: cover; box-shadow: var(--shadow);" />
+      <div>
+        <p class="eyebrow dark">Android-First</p>
+        <h2>A daily app should feel native to your phone.</h2>
+        <p class="lead dark">NorthStar uses Material Design 3, dynamic color support, dark mode, reminders, notification actions, and quick access patterns that fit Android workflows.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

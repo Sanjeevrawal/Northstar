@@ -1,0 +1,31 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Digital Detox Plan"
+  description="Use NorthStar's digital detox habit system to replace automatic scrolling with phone-free mornings, notification boundaries, deep reading, offline blocks, and better routines."
+>
+  <PageHero
+    eyebrow="Digital Detox"
+    title="Take back your attention by replacing scrolling with routines."
+    description="A digital detox is easier when you do more than delete apps. NorthStar helps users track replacement habits like reading, deep work, phone-free meals, and no-phone mornings."
+  />
+  <section class="section">
+    <div class="container grid two">
+      <div>
+        <p class="eyebrow dark">21-Day Journey</p>
+        <h2>Reduce phone use without treating your phone like the enemy.</h2>
+        <p class="lead dark">Track screen-time audits, notification boundaries, grayscale experiments, offline blocks, reading, walks, and phone-free meals.</p>
+      </div>
+      <div class="grid">
+        {["No phone first hour", "Notification audit", "Phone-free meals", "Deep reading", "Offline block", "New phone rules"].map((item) => (
+          <article class="panel"><h3>{item}</h3><p>Make attention visible one check-in at a time.</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Start Digital Detox on Android." body="Build replacement routines and watch consistency become visible." />
+</BaseLayout>

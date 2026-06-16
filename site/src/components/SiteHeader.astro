@@ -1,0 +1,35 @@
+---
+import { Download } from "@lucide/astro";
+import { app } from "@data/app";
+import { withBase } from "@data/seo";
+
+type NavItem = { label: string; href: string };
+const { nav, activePath } = Astro.props as { nav: readonly NavItem[]; activePath: string };
+
+function isActive(href: string) {
+  if (href === "/") return activePath === "/";
+  return activePath.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={withBase("/")} aria-label="NorthStar home">
+      <img src={withBase("/assets/logos/northstar-app-icon.webp")} alt="" width="48" height="48" />
+      <span>NorthStar</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      {
+        nav.map((item) => (
+          <a href={withBase(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="button" href={app.playUrl} rel="noopener">
+      <Download size={18} aria-hidden="true" />
+      Download
+    </a>
+  </div>
+</header>

@@ -1,0 +1,16 @@
+---
+import { Sparkles } from "@lucide/astro";
+
+const { eyebrow = "NorthStar Guide", title, description } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">
+      <Sparkles size={16} aria-hidden="true" />
+      {eyebrow}
+    </p>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+  </div>
+</section>

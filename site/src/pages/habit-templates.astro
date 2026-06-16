@@ -1,0 +1,31 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const packs = ["Morning Routine", "Health Essentials", "Mindful Day", "Productivity Power", "Fitness Starter", "Student Success", "Digital Wellness", "Sleep Sanctuary", "Reading Habit", "Fitness Foundation"];
+---
+
+<BaseLayout
+  title="Habit Templates and Routine Packs"
+  description="Start faster in NorthStar with habit templates, routine packs, and guided journeys for morning routines, mindfulness, digital detox, reading, fitness, productivity, and self-care."
+>
+  <PageHero
+    eyebrow="Templates"
+    title="Do not start from zero. Start with a routine."
+    description="NorthStar helps users avoid the blank page with habit templates, routine packs, and guided journeys that turn intention into today's first actions."
+  />
+  <section class="section">
+    <div class="container">
+      <div class="grid three">
+        {packs.map((pack) => (
+          <article class="panel">
+            <h3>{pack}</h3>
+            <p>Use this starting point to build a repeatable routine, then adapt it to real life.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

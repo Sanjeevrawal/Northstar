@@ -1,0 +1,33 @@
+---
+import { ArrowRight, CircleCheck } from "@lucide/astro";
+import { featureGroups } from "@data/app";
+import { withBase } from "@data/seo";
+
+type Feature = (typeof featureGroups)[number];
+const { features = featureGroups } = Astro.props as { features?: readonly Feature[] };
+---
+
+<div class="grid three">
+  {
+    features.map((feature: Feature) => (
+      <article class="panel feature-link">
+        <div>
+          <h3>{feature.title}</h3>
+          <p>{feature.summary}</p>
+        </div>
+        <div class="pill-row">
+          {feature.proof.map((item: string) => (
+            <span class="pill dark">
+              <CircleCheck size={15} aria-hidden="true" />
+              {item}
+            </span>
+          ))}
+        </div>
+        <a class="button secondary dark" href={withBase(feature.href)}>
+          Learn more
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </article>
+    ))
+  }
+</div>

@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from "astro:content";
+import CtaBand from "@components/CtaBand.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { absoluteUrl, withBase } from "@data/seo";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).filter((post) => !post.data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const data = post.data;
+const articleUrl = absoluteUrl(`/blog/${post.slug}/`);
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: data.title,
+  description: data.description,
+  datePublished: data.date.toISOString(),
+  dateModified: (data.updatedDate ?? data.date).toISOString(),
+  author: { "@type": "Organization", name: "NorthStar" },
+  publisher: { "@type": "Organization", name: "NorthStar" },
+  mainEntityOfPage: articleUrl,
+  image: data.heroImage ? absoluteUrl(data.heroImage) : undefined,
+  keywords: [data.primaryKeyword, ...data.secondaryKeywords].join(", ")
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  image={data.heroImage}
+  type="article"
+  canonical={articleUrl}
+  jsonLd={articleJsonLd}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">{data.category} - {data.primaryKeyword}</p>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.excerpt}</p>
+        <p style="margin-top: 18px; color: rgba(255,255,255,0.72);">
+          Published {data.date.toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })}
+        </p>
+      </div>
+    </header>
+    {data.heroImage && (
+      <div class="container" style="margin-top: 34px;">
+        <img src={withBase(data.heroImage)} alt="" style="border-radius: 24px; width: 100%; max-height: 540px; object-fit: cover;" />
+      </div>
+    )}
+    <div class="prose">
+      <Content />
+      <hr style="margin: 42px 0; border: 0; border-top: 1px solid var(--line-light);" />
+      <p><strong>NorthStar note:</strong> NorthStar is a self-tracking and habit-building tool, not a medical device or replacement for professional care.</p>
+    </div>
+  </article>
+  <CtaBand />
+</BaseLayout>

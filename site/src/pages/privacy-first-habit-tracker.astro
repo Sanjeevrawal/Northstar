@@ -1,0 +1,40 @@
+---
+import CtaBand from "@components/CtaBand.astro";
+import PageHero from "@components/PageHero.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Private Habit Tracker"
+  description="NorthStar is a private Android habit tracker with no ads, no required account for core tracking, and local-first habit data."
+>
+  <PageHero
+    eyebrow="Privacy"
+    title="Your habits are personal. Your tracker should respect that."
+    description="Habit names, completions, streaks, notes, and routines can reveal what people value and struggle with. NorthStar is designed around private, local-first habit tracking."
+  />
+  <section class="section">
+    <div class="container grid two">
+      <div>
+        <p class="eyebrow dark">What NorthStar Emphasizes</p>
+        <h2>No ads. No account-first friction. Local-first progress.</h2>
+        <p class="lead dark">Core habit tracking does not require an account. Habit content is designed to stay on your Android device, and the app is not built around advertising.</p>
+      </div>
+      <div class="grid">
+        <article class="panel"><h3>No ads</h3><p>Habit tracking should not interrupt focus with ad inventory.</p></article>
+        <article class="panel"><h3>No required account for core tracking</h3><p>Open the app and begin building routines without a public profile.</p></article>
+        <article class="panel"><h3>Local-first habit data</h3><p>Habit names, completions, notes, streaks, and routines are designed around on-device storage.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section light">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow dark">Honest Privacy Notes</p>
+        <h2>Strong privacy copy still needs nuance.</h2>
+        <p class="lead dark">NorthStar may use anonymous crash, diagnostics, or usage tools depending on build configuration, and Google Play handles purchases. The site should never claim "zero data collection" or "no tracking ever."</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
