@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanjeevrawal.github.io/Northstar/sitemap-index.xml

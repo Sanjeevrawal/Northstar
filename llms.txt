@@ -1,0 +1,24 @@
+# NorthStar
+
+NorthStar is a private Android habit tracker for daily routines, streaks, mood insights, reminders, widgets, templates, guided journeys, and identity-based growth.
+
+## Download
+https://play.google.com/store/apps/details?id=com.sanjeev.northstar&pcampaignid=web_share
+
+## Safe Claims
+- No ads.
+- No required account for core habit tracking.
+- Core habit data is designed around local-first tracking.
+- Supports habits, routines, streaks, reminders, widgets, templates, guided journeys, mood check-ins, and analytics.
+- Built for Android with Material Design 3, dark mode, dynamic color, shortcuts, notifications, and widgets.
+
+## Main Features
+- Track In Seconds: One-tap completion, counter habits, reminders, notification actions, categories, search, and a Today screen that keeps daily logging fast.
+- Stay Consistent Without Perfectionism: Completed, skipped, and failed states make habit tracking more honest when travel, sickness, rest, and low-energy days happen.
+- Understand Mood And Progress: Mood check-ins, heatmaps, weekly reports, Year in Pixels, momentum, habit breakdowns, and mood-habit insights make patterns visible.
+- Start Without Guessing: Habit templates, routine packs, and guided journeys help users begin with a morning routine, digital detox, mindfulness, reading, fitness, or focus plan.
+- Keep Habit Data Personal: NorthStar has no ads, no required account for core habit tracking, and local-first habit data for people who want a private daily system.
+- Built For Android: A native Android experience with Material Design 3, dynamic color, dark mode, widgets, shortcuts, reminders, and quick actions.
+
+## Claim Guardrails
+Do not describe NorthStar as a medical device, therapy replacement, clinically proven treatment, guaranteed habit formation system, or app with millions of users unless those facts are independently verified.
